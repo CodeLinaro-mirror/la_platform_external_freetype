@@ -210,7 +210,7 @@ cc_library {
         "//frameworks/native/libs/renderengine:__subpackages__",
         "//frameworks/native/services/surfaceflinger:__subpackages__",
         "//frameworks/minikin:__subpackages__",
-        "//frameworks/opt/wear/jni",
+        "//frameworks/opt/displayoffload:__subpackages__",
         "//frameworks/rs",
         "//hardware/google/display:__subpackages__",
         "//hardware/interfaces/graphics/allocator/aidl/vts",
