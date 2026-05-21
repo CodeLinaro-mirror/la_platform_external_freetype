@@ -208,6 +208,7 @@ cc_library {
         "//frameworks/base/libs/hwui",
         "//frameworks/native/libs/ipcrenderbuffer:__subpackages__",
         "//frameworks/native/libs/renderengine:__subpackages__",
+        "//frameworks/native/libs/zygotebundle",
         "//frameworks/native/services/surfaceflinger:__subpackages__",
         "//frameworks/minikin:__subpackages__",
         "//frameworks/opt/displayoffload:__subpackages__",
