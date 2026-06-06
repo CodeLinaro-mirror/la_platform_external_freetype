@@ -628,6 +628,7 @@
       FT_UShort  word_delta_count;
       FT_UInt    region_idx_count;
       FT_UInt    per_region_size;
+      FT_UInt    delta_set_size;
 
 
       if ( FT_STREAM_SEEK( offset + dataOffsetArray[i] ) )
@@ -697,7 +698,19 @@
       if ( long_words )
         per_region_size *= 2;
 
-      if ( FT_NEW_ARRAY( varData->deltaSet, per_region_size * item_count ) )
+      /* Check for overflow (we actually test whether the     */
+      /* multiplication of two unsigned values wraps around). */
+      delta_set_size = per_region_size * item_count;
+      if ( per_region_size                                &&
+           delta_set_size / per_region_size != item_count )
+      {
+        FT_TRACE2(( "tt_var_load_item_variation_store:"
+                    " bad delta set array size\n" ));
+        error = FT_THROW( Array_Too_Large );
+        goto Exit;
+      }
+
+      if ( FT_NEW_ARRAY( varData->deltaSet, delta_set_size ) )
         goto Exit;
       if ( FT_Stream_Read( stream,
                            varData->deltaSet,
@@ -4431,6 +4444,9 @@
       tupleDataSize = FT_NEXT_USHORT( p );
       tupleIndex    = FT_NEXT_USHORT( p );
 
+      if ( tupleIndex & GX_TI_INTERMEDIATE_TUPLE )
+        tupleScalars = NULL;
+
       if ( tupleIndex & GX_TI_EMBEDDED_TUPLE_COORD )
       {
         if ( 2 * blend->num_axis > (FT_UInt)( stream->limit - p ) )
@@ -4449,7 +4465,10 @@
       }
       else if ( ( tupleIndex & GX_TI_TUPLE_INDEX_MASK ) < blend->tuplecount )
       {
-        FT_Fixed  scalar = tupleScalars[tupleIndex & GX_TI_TUPLE_INDEX_MASK];
+        FT_Fixed  scalar =
+                    tupleScalars
+                      ? tupleScalars[tupleIndex & GX_TI_TUPLE_INDEX_MASK]
+                      : (FT_Fixed)-0x20000;
 
 
         if ( scalar != (FT_Fixed)-0x20000 )
@@ -4485,8 +4504,6 @@
           im_start_coords[j] = FT_fdot14ToFixed( FT_NEXT_SHORT( p ) );
         for ( j = 0; j < blend->num_axis; j++ )
           im_end_coords[j] = FT_fdot14ToFixed( FT_NEXT_SHORT( p ) );
-
-        tupleScalars = NULL;
       }
 
       apply = ft_var_apply_tuple( blend,
