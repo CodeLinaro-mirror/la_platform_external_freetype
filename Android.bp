@@ -191,7 +191,7 @@ cc_library {
     min_sdk_version: "apex_inherit",
     apex_available: [
         "com.android.mediaprovider",
-        "//apex_available:platform"
+        "//apex_available:platform",
     ],
     visibility: [
         // libft2 is needed by build/soong/cc here: https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:build/soong/cc/Android.bp;l=153;drc=beae6368054d4b56425cdf4705f10804617fdeaa
@@ -240,7 +240,7 @@ license {
     name: "external_freetype_license.builds.unused.unix.GPLv2",
     visibility: ["//visibility:private"],
     license_kinds: [
-      "SPDX-license-identifier-GPL-2.0-with-autoconf-exception",
+        "SPDX-license-identifier-GPL-2.0-with-autoconf-exception",
     ],
     license_text: [
         "builds/unix/LICENSE_GPLv2_WITH_AUTOCONF_EXCEPTION.TXT",
@@ -258,7 +258,7 @@ license {
     name: "external_freetype_license.builds.unused.unix.GPLv3",
     visibility: ["//visibility:private"],
     license_kinds: [
-      "SPDX-license-identifier-GPL-3.0-with-autoconf-exception",
+        "SPDX-license-identifier-GPL-3.0-with-autoconf-exception",
     ],
     license_text: [
         // For builds/unix/ax_pthread.m4
@@ -280,7 +280,7 @@ license {
         "SPDX-license-identifier-Zlib",
     ],
     license_text: [
-        "src/gzip/LICENSE_ZLIB.TXT"
+        "src/gzip/LICENSE_ZLIB.TXT",
     ],
 }
 
@@ -291,12 +291,12 @@ filegroup {
     srcs: [
         "src/gzip/adler32.c",
         "src/gzip/crc32.c",
-        "src/gzip/crc32.h",  // No license header
+        "src/gzip/crc32.h", // No license header
         "src/gzip/ftzconf.h",
         "src/gzip/gzguts.h",
         "src/gzip/inffast.c",
         "src/gzip/inffast.h",
-        "src/gzip/inffixed.h",  // No license header
+        "src/gzip/inffixed.h", // No license header
         "src/gzip/inflate.c",
         "src/gzip/inflate.h",
         "src/gzip/inftrees.c",
@@ -311,9 +311,9 @@ license {
     name: "external_freetype_license.unused.base.pcf",
     visibility: ["//visibility:private"],
     license_kinds: [
-      "SPDX-license-identifier-FTL",
-      "SPDX-license-identifier-MIT",
-      "legacy_notice",  // For src/base/pcf/pcfutil.c
+        "SPDX-license-identifier-FTL",
+        "SPDX-license-identifier-MIT",
+        "legacy_notice", // For src/base/pcf/pcfutil.c
     ],
     license_text: [
         "docs/FTL.TXT",
