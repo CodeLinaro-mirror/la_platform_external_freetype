@@ -219,6 +219,7 @@ cc_library {
         "//hardware/interfaces/graphics/allocator/aidl/vts",
         "//hardware/interfaces/graphics/composer:__subpackages__",
         "//packages/providers/MediaProvider/pdf/framework/libs/pdfClient",
+        "//system/core/rootdir",
         "//system/teeui/libteeui",
         "//system/teeui/libteeui/example",
         "//system/teeui/libteeui_jni",
