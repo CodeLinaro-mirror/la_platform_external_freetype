@@ -435,7 +435,7 @@
     }
 
     for ( i = 0; i < (FT_Int)imgHeight; i++ )
-      rows[i] = map->buffer + ( y_offset + i ) * map->pitch + x_offset * 4;
+      rows[i] = map->buffer + (FT_PtrDist)( y_offset + i ) * map->pitch + x_offset * 4;
 
     png_read_image( png, rows );
 
